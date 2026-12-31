@@ -10,15 +10,16 @@
 
 ## Extensions
 
-| Extension     | Purpose                                                        |
-| ------------- | -------------------------------------------------------------- |
-| `ask-user`    | Lets the model ask multiple-choice questions in the TUI        |
-| `crawl`       | Downloads a site section as Markdown files with Firecrawl      |
-| `jobs`        | Runs servers, watchers, and long builds in the background      |
-| `large-paste` | Moves large pasted content to a file                           |
-| `powerline`   | Shows the model, git state, context, cost, and TPS on one line |
-| `subagents`   | Runs independent tasks in parallel, each with its own context  |
-| `header`      | Draws the start screen                                         |
+| Extension     | Purpose                                                       |
+| ------------- | ------------------------------------------------------------- |
+| `ask-user`    | Lets the model ask multiple-choice questions in the TUI       |
+| `crawl`       | Downloads a site section as Markdown files with Firecrawl     |
+| `jobs`        | Runs servers, watchers, and long builds in the background     |
+| `large-paste` | Moves large pasted content to a file                          |
+| `powerline`   | Shows the git state, context, cost, and TPS on one line       |
+| `prompt`      | Draws the input box with the model and thinking level         |
+| `subagents`   | Runs independent tasks in parallel, each with its own context |
+| `header`      | Draws the start screen                                        |
 
 The configuration also uses these tools:
 

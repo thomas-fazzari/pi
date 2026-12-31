@@ -4,7 +4,6 @@
 /**
  * Custom 1-line footer.
  *
- *   model        name and thinking level
  *   directory    name, git branch, then *changed +staged ?untracked files
  *   session      context used, cost and output speed of the last run
  *   extensions   whatever they publish with `setStatus`
@@ -26,7 +25,7 @@ const REFRESH_MS = 5000;
 // A shorter reply comes in one burst and says nothing about the speed.
 const MIN_STREAM_MS = 500;
 const DIRECTORY_COLOR = parseColor("#7dcfff");
-const ICONS = { model: "\uEC19", directory: "\uF115", branch: "\uF126", context: "\uF1C0" };
+const ICONS = { directory: "\uF115", branch: "\uF126", context: "\uF1C0" };
 const SEPARATOR = "\uE0B1";
 
 const compact = new Intl.NumberFormat("en", { notation: "compact" });
@@ -127,11 +126,8 @@ export default function powerline(pi: ExtensionAPI) {
           // Nothing is cached.
         },
         render(width) {
-          const level = pi.getThinkingLevel();
           const branch = footer.getGitBranch();
           const segments = [
-            theme.fg("accent", `${ICONS.model} ${ctx.model?.name ?? "no model"}`),
-            theme.getThinkingBorderColor(level)(`think:${level}`),
             theme.style(`${ICONS.directory} ${basename(ctx.cwd)}`, { fg: DIRECTORY_COLOR }),
             ...(branch === null ? [] : [branchSegment(theme, branch, changes)]),
             ...(context === undefined ? [] : [contextSegment(theme, context)]),
