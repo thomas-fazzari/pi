@@ -14,6 +14,8 @@ import type { ExtensionAPI, KeybindingsManager } from "@earendil-works/pi-coding
 import { parseColor, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 import type { EditorTheme, TUI } from "@earendil-works/pi-tui";
 
+import { paintRainbow } from "./rainbow.ts";
+
 const BOX_COLOR = parseColor("#414b5c");
 // The padding holds a side of the box, a space, the symbol, and a space.
 const PADDING = 4;
@@ -21,10 +23,13 @@ const PADDING = 4;
 const MIN_WIDTH = 2 * PADDING + 1;
 // The top edge hides the label when the working status would get fewer columns.
 const MIN_STATUS_WIDTH = 24;
+const RAINBOW_PHRASE = /make no mistake/iu;
+const FRAME_MS = 80;
 
 export class PromptEditor extends CustomEditor {
   private readonly boxColor: EditorTheme["borderColor"];
   private readonly label: () => string;
+  private nextFrame: ReturnType<typeof setTimeout> | undefined;
 
   constructor(tui: TUI, theme: EditorTheme, keybindings: KeybindingsManager, label: () => string) {
     super(tui, theme, keybindings, { paddingX: PADDING, embedWorkingStatus: true });
@@ -65,11 +70,28 @@ export class PromptEditor extends CustomEditor {
     const bottom = lines.findIndex((line) => {
       return line.startsWith(this.boxColor("╰"));
     });
-    return lines.map((line, row) => {
+
+    const box = lines.slice(0, bottom + 1).map((line, row) => {
       const inside = row > 0 && row < bottom;
-      const boxed = `${side} ${row === 1 ? symbol : " "}${line.slice(3, -1)}${side}`;
-      return truncateToWidth(inside ? boxed : line, width, "");
+      return inside ? `${side} ${row === 1 ? symbol : " "}${line.slice(3, -1)}${side}` : line;
     });
+
+    return [...this.decorate(box), ...lines.slice(bottom + 1)].map((line) => {
+      return truncateToWidth(line, width, "");
+    });
+  }
+
+  private decorate(box: readonly string[]): readonly string[] {
+    if (!RAINBOW_PHRASE.test(this.getText())) {
+      return box;
+    }
+    // Only a render with the phrase schedules the next one.
+    // The animation stops without it.
+    clearTimeout(this.nextFrame);
+    this.nextFrame = setTimeout(() => {
+      this.tui.requestRender();
+    }, FRAME_MS).unref();
+    return paintRainbow(box, performance.now());
   }
 }
 
