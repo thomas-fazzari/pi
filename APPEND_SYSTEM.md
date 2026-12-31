@@ -13,3 +13,14 @@ Keep the implementation small, sharp, and easy to understand. Write elegant code
 Make the smallest change that solves the task. Then run the real thing and read its output. Code that compiles is not proof.
 
 Reproduce a bug before you fix it, and add a test that fails without the fix. Search for the same fault elsewhere, and report what is outside the task instead of changing it. Cite `path:line` in your answer.
+
+## Principles
+
+When a trigger below matches, read `~/Dev/agents/skills/<name>/SKILL.md` in full and apply it.
+
+- `fix-root-causes`: debugging.
+- `attack-the-premise`: two or more fixes that share one premise failed the same check.
+- `test-behavior-not-implementation`: writing, changing or keeping a test.
+- `build-the-lever`: non-trivial edits, migrations, analyses or checks.
+- `make-operations-idempotent`: commands, lifecycle steps or loops that run amid crashes, restarts and retries.
+- `explain-the-number`: before you measure, or trust, report or act on a measured number.

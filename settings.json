@@ -10,6 +10,16 @@
   "npmCommand": ["bun"],
   "selfUpdateCommand": ["mise", "upgrade", "pi"],
   "packages": ["npm:pi-web-access", "npm:@ff-labs/pi-fff"],
+  "skills": [
+    "~/Dev/agents/skills/attack-the-premise",
+    "~/Dev/agents/skills/build-the-lever",
+    "~/Dev/agents/skills/explain-the-number",
+    "~/Dev/agents/skills/fix-root-causes",
+    "~/Dev/agents/skills/humanize",
+    "~/Dev/agents/skills/make-operations-idempotent",
+    "~/Dev/agents/skills/technical-writing",
+    "~/Dev/agents/skills/test-behavior-not-implementation"
+  ],
   "terminal": {
     "showTerminalProgress": true
   },
