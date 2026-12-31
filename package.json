@@ -1,0 +1,16 @@
+{
+  "name": "@pi/config",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "latest",
+    "@oxlint/plugins": "latest",
+    "@types/bun": "latest",
+    "oxfmt": "latest",
+    "oxlint": "latest",
+    "oxlint-tsgolint": "latest",
+    "tsrs": "latest",
+    "typebox": "latest"
+  }
+}

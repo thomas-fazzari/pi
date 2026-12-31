@@ -1,0 +1,17 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultProvider": "opencode-go",
+  "defaultModel": "deepseek-v4.1-flash",
+  "enabledModels": ["opencode-go/deepseek-v4.1-flash"],
+  "defaultTools": ["+grep", "+find", "+ls", "+codemode"],
+  "theme": "blue",
+  "tuiMode": "regular",
+  "quietStartup": "header",
+  "npmCommand": ["bun"],
+  "selfUpdateCommand": ["mise", "upgrade", "pi"],
+  "packages": ["npm:pi-web-access", "npm:@ff-labs/pi-fff"],
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "defaultProjectTrust": "always"
+}

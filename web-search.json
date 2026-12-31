@@ -1,0 +1,9 @@
+{
+  "firecrawlBaseUrl": "https://api.firecrawl.dev",
+  "firecrawlApiKey": "!sed -n 's/^FIRECRAWL_API_KEY=//p' ~/Dev/pi/.env",
+  "firecrawlFreshScrape": true,
+  "searchRouting": {
+    "providers": ["firecrawl", "exa"],
+    "fallbackOn": ["transient", "quota", "network", "invalid-response"]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "options": {
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error",
+    "respectEslintDisableDirectives": false,
+    "typeAware": true,
+    "typeCheck": false
+  },
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise"],
+  "jsPlugins": ["./oxlint/plugin.ts"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error"
+  },
+  "rules": {
+    "pi/no-array-filter-map": "error",
+    "pi/no-conditional-empty-object-spread": "error",
+    "pi/no-object-parameters": "error",
+    "pi/no-record-guard": "error",
+    "pi/no-reflect-apply": "error",
+    "pi/no-reflect-get": "error",
+    "pi/no-silent-catch": "error",
+    "pi/no-unknown-parameters": "error",
+    "pi/no-unknown-returns": "error",
+    "pi/no-unknown-type-aliases": "error",
+    "pi/no-unsafe-dictionary-type": "error",
+    "arrow-body-style": ["error", "always"],
+    "complexity": "error",
+    "curly": "error",
+    "default-case-last": "error",
+    "default-param-last": "error",
+    "import/consistent-type-specifier-style": "error",
+    "import/export": "error",
+    "import/first": "error",
+    "import/max-dependencies": "off",
+    "import/no-cycle": "error",
+    "import/no-duplicates": [
+      "error",
+      {
+        "considerQueryString": true
+      }
+    ],
+    "import/no-mutable-exports": "error",
+    "import/no-named-default": "error",
+    "import/no-namespace": "error",
+    "import/no-unassigned-import": "error",
+    "logical-assignment-operators": "error",
+    "max-lines": [
+      "error",
+      {
+        "max": 500
+      }
+    ],
+    "max-lines-per-function": "off",
+    "no-bitwise": "error",
+    "no-console": "error",
+    "no-empty": "error",
+    "no-empty-function": "error",
+    "no-implicit-coercion": "error",
+    "no-inline-comments": "off",
+    "no-lone-blocks": "error",
+    "no-multi-assign": "error",
+    "no-negated-condition": "off",
+    "no-nested-ternary": "error",
+    "no-param-reassign": "error",
+    "no-regex-spaces": "error",
+    "no-return-assign": "error",
+    "no-sequences": "error",
+    "no-useless-assignment": "error",
+    "no-useless-computed-key": "error",
+    "no-var": "error",
+    "object-shorthand": "error",
+    "operator-assignment": "error",
+    "oxc/no-barrel-file": [
+      "error",
+      {
+        "threshold": 0
+      }
+    ],
+    "oxc/no-const-enum": "error",
+    "prefer-arrow-callback": [
+      "error",
+      {
+        "allowNamedFunctions": true
+      }
+    ],
+    "prefer-const": "error",
+    "prefer-object-has-own": "error",
+    "prefer-rest-params": "error",
+    "prefer-template": "error",
+    "promise/always-return": [
+      "error",
+      {
+        "ignoreLastCallback": true
+      }
+    ],
+    "promise/no-nesting": "error",
+    "promise/no-return-in-finally": "error",
+    "promise/no-return-wrap": "error",
+    "promise/param-names": "error",
+    "promise/prefer-await-to-callbacks": "error",
+    "promise/prefer-await-to-then": "error",
+    "typescript/array-type": "error",
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-expect-error": true,
+        "ts-ignore": true,
+        "ts-nocheck": true,
+        "ts-check": false
+      }
+    ],
+    "typescript/consistent-indexed-object-style": "error",
+    "typescript/consistent-type-assertions": [
+      "error",
+      {
+        "assertionStyle": "never"
+      }
+    ],
+    "typescript/consistent-type-definitions": "error",
+    "typescript/consistent-type-exports": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-confusing-non-null-assertion": "off",
+    "typescript/no-dynamic-delete": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/no-inferrable-types": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "typescript/no-unnecessary-type-assertion": "off",
+    "typescript/no-unsafe-type-assertion": "off",
+    "typescript/prefer-find": "error",
+    "typescript/prefer-nullish-coalescing": "error",
+    "typescript/prefer-optional-chain": "error",
+    "typescript/prefer-readonly": "error",
+    "typescript/prefer-readonly-parameter-types": "off",
+    "typescript/promise-function-async": "error",
+    "typescript/return-await": ["error", "error-handling-correctness-only"],
+    "typescript/strict-boolean-expressions": [
+      "error",
+      {
+        "allowNumber": false
+      }
+    ],
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/use-unknown-in-catch-callback-variable": "error",
+    "unicorn/catch-error-name": [
+      "error",
+      {
+        "name": "cause"
+      }
+    ],
+    "unicorn/error-message": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
+    "unicorn/no-array-for-each": "error",
+    "unicorn/no-array-reduce": "error",
+    "unicorn/no-await-expression-member": "error",
+    "unicorn/no-magic-array-flat-depth": "error",
+    "unicorn/no-negated-condition": "off",
+    "unicorn/no-zero-fractions": "error",
+    "unicorn/numeric-separators-style": "error",
+    "unicorn/prefer-array-index-of": "error",
+    "unicorn/prefer-includes": "error",
+    "unicorn/prefer-logical-operator-over-ternary": "error",
+    "unicorn/prefer-negative-index": "error",
+    "unicorn/prefer-node-protocol": "error",
+    "unicorn/prefer-number-properties": "error",
+    "unicorn/prefer-optional-catch-binding": "error",
+    "unicorn/prefer-spread": "error",
+    "unicorn/prefer-string-raw": "error",
+    "unicorn/prefer-string-trim-start-end": "error",
+    "unicorn/prefer-structured-clone": "error",
+    "unicorn/text-encoding-identifier-case": "error",
+    "unicorn/throw-new-error": "error",
+    "yoda": "error"
+  },
+  "overrides": [
+    {
+      "files": ["extensions/**"],
+      "rules": {
+        "pi/no-runtime-typeof": "error",
+        "import/no-relative-parent-imports": "error"
+      }
+    },
+    {
+      "files": ["**/tests/**"],
+      "rules": {
+        "pi/no-runtime-typeof": "error",
+        "import/no-relative-parent-imports": "off"
+      }
+    },
+    {
+      "files": ["**/*.test.ts"],
+      "rules": {
+        "max-lines": "off"
+      }
+    }
+  ]
+}

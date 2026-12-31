@@ -1,0 +1,11 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "cua-driver": {
+      "command": "cua-driver",
+      "args": ["mcp"],
+      "exposure": "deferred",
+      "description": "See and control the desktop apps and the browser of this Mac. First run `await describeNamespace(\"mcp__cua-driver\")` in codemode and follow its rules"
+    }
+  }
+}

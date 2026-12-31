@@ -1,0 +1,41 @@
+min_version = "2026.12.20"
+
+[dotfiles]
+"~/.pi/agent/APPEND_SYSTEM.md" = "APPEND_SYSTEM.md"
+"~/.pi/agent/auth.json/agents" = { source = "auth.json", merge = true, prune = true }
+"~/.pi/agent/settings.json/agents" = { source = "settings.json", merge = true, prune = true }
+"~/.pi/agent/extensions" = "extensions"
+"~/.pi/agent/mcp.json/agents" = { source = "mcp.json", merge = true, prune = true }
+"~/.pi/agent/pi-fff.json" = "pi-fff.json"
+"~/.pi/agent/skills" = "skills"
+"~/.pi/agent/themes" = "themes"
+"~/.pi/agent/web-search.json" = "web-search.json"
+
+[task_config]
+includes = ["scripts"]
+
+[tasks.setup]
+description = "Deploys the configuration and installs the extensions' dependencies"
+run = ["mise dot apply --yes", { task = "deps" }]
+
+[tasks.deps]
+description = "Installs the extensions' dependencies, type definitions and linters"
+run = "bun install --frozen-lockfile"
+
+[tasks.test]
+description = "Tests the extensions"
+run = "bun test"
+
+[tasks.fmt]
+description = "Formats the files"
+run = ["bun run oxfmt", "stylua scripts evals"]
+
+[tasks.lint]
+description = "Checks formatting, lints and typechecks the extensions and scripts"
+run = [
+  "bun run oxfmt --check",
+  "bun run oxlint",
+  "bun run tsrs -p .",
+  "stylua --check scripts evals",
+  "emmylua_check --warnings-as-errors .",
+]
