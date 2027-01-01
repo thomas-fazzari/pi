@@ -30,6 +30,8 @@
 !/oxlint/**
 !/scripts/
 !/scripts/**
+!/skills/
+!/skills/**
 !/themes/
 !/themes/**
 

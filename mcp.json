@@ -1,6 +1,21 @@
 {
   "$schema": "https://pi.dev/schemas/mcp.schema.json",
   "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+      "exposure": "codemode",
+      "description": "Look up public library docs and examples. Resolve the library ID, then query the version used by the project when available."
+    },
+    "grepapp": {
+      "url": "https://mcp.grep.app",
+      "exposure": "codemode",
+      "description": "Find real uses of a public API across GitHub repositories. Search for literal code and narrow by repository, language, or path."
+    },
+    "deepwiki": {
+      "url": "https://mcp.deepwiki.com/mcp",
+      "exposure": "codemode",
+      "description": "Map an unfamiliar public GitHub repository. Use the wiki to locate relevant modules, then verify the implementation in source."
+    },
     "cua-driver": {
       "command": "cua-driver",
       "args": ["mcp"],
