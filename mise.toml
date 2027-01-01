@@ -6,6 +6,7 @@ min_version = "2026.12.20"
 "~/.pi/agent/settings.json/agents" = { source = "settings.json", merge = true, prune = true }
 "~/.pi/agent/extensions" = "extensions"
 "~/.pi/agent/mcp.json/agents" = { source = "mcp.json", merge = true, prune = true }
+"~/.pi/agent/models.json/agents" = { source = "models.json", merge = true, prune = true }
 "~/.pi/agent/pi-fff.json" = "pi-fff.json"
 "~/.pi/agent/themes" = "themes"
 "~/.pi/agent/web-search.json" = "web-search.json"

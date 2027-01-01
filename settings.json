@@ -2,8 +2,19 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
+  "defaultThinkingLevel": "max",
   "enabledModels": ["opencode-go/deepseek-v4.1-flash"],
   "defaultTools": ["+grep", "+find", "+ls", "+codemode"],
+  "compaction": {
+    "modelOverrides": {
+      "opencode-go/deepseek-v4.1-flash": {
+        "reserveTokens": 213568
+      }
+    }
+  },
+  "notices": {
+    "cacheMisses": true
+  },
   "theme": "blue",
   "tuiMode": "regular",
   "quietStartup": "header",
