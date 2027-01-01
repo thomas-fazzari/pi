@@ -14,11 +14,16 @@ import { Type } from "typebox";
 
 import { runSubagent } from "./subagent.ts";
 
+const DEFAULT_CODEMODE_WORKERS = "8";
+
 function reply(text: string, isError = false) {
   return { content: [{ type: "text" as const, text }], details: undefined, isError };
 }
 
 export default function subagents(pi: ExtensionAPI) {
+  // In-process subagents share one QuickJS worker pool (Pi defaults to 2).
+  process.env.PI_CODEMODE_MAX_WORKERS ??= DEFAULT_CODEMODE_WORKERS;
+
   pi.registerTool({
     name: "run_subagent",
     label: "Run subagent",

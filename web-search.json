@@ -1,4 +1,6 @@
 {
+  "keenableApiKey": "!sed -n 's/^KEENABLE_API_KEY=//p' ~/Dev/pi/.env",
+  "datalabApiKey": "!sed -n 's/^DATALAB_API_KEY=//p' ~/Dev/pi/.env",
   "searchRouting": {
     "providers": ["keenable", "exa"],
     "fallbackOn": ["transient", "quota", "network", "invalid-response", "empty", "domain-miss"]

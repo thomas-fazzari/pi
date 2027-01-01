@@ -73,7 +73,7 @@ afterEach(async () => {
   await server.stop(true);
 });
 
-async function run(signal?: AbortSignal) {
+async function run(signal?: AbortSignal, timeoutMs?: number) {
   const tools: string[] = [];
   let messages = 0;
   const outcome = await runSubagent({
@@ -83,6 +83,7 @@ async function run(signal?: AbortSignal) {
     model: undefined,
     thinkingLevel: undefined,
     signal,
+    timeoutMs,
     onTool(name) {
       tools.push(name);
     },
@@ -146,4 +147,14 @@ test("stops when the parent is aborted, during a request or before it", async ()
   const before = await run(controller.signal);
   expect(before.outcome.kind).toBe("failed");
   expect(requests).toHaveLength(1);
+});
+
+test("stops when a subagent exceeds its timeout", async () => {
+  respond = async () => {
+    return await new Promise<Response>(() => {
+      // The model never answers.
+    });
+  };
+  const { outcome } = await run(undefined, 50);
+  expect(outcome).toEqual({ kind: "failed", reason: "it timed out" });
 });
