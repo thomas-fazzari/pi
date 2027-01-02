@@ -8,7 +8,7 @@ import { join } from "node:path";
 import type { ExtensionAPI, Theme } from "@earendil-works/pi-coding-agent";
 import { mixColors, parseColor, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 
-const DARK = parseColor("#1653bd");
+const DARK = parseColor("#2463cf");
 const LIGHT = parseColor("#97cdff");
 const GLOW = parseColor("#f0f8ff");
 
@@ -16,8 +16,8 @@ const GLOW = parseColor("#f0f8ff");
 const BLANK = /[ \u2800]/u;
 
 const MIN_ROWS_LEFT = 12;
-const FRAME_MS = 80;
-const SWEEP_MS = 2500;
+const FRAME_MS = 50;
+const SWEEP_MS = 1500;
 const GLOW_WIDTH = 0.12;
 const MORPH_WIDTH = 0.25;
 const MORPH = "⠁⠢⠕⡪⢕⡯⣻⣿";
@@ -48,7 +48,7 @@ function readArt(name: string): string[] {
 }
 
 interface Scene {
-  readonly snorlax: readonly string[];
+  readonly munchlax: readonly string[];
   readonly sky: readonly string[];
   readonly width: number;
   readonly elapsedMs: number;
@@ -67,22 +67,22 @@ function morph(character: string, progress: number): string {
   return progress < 0 ? " " : MORPH.charAt(Math.floor(progress * MORPH.length));
 }
 
-/** Centers Snorlax in the sky, from dark to light. Both appear in the wake of a glow. */
-function paintScene(theme: Theme, { snorlax, sky, width, elapsedMs }: Scene): string[] {
-  const snorlaxWidth = snorlax[0]?.length ?? 0;
+/** Centers Munchlax in the sky, lit from the moon on the left. Both appear in the wake of a glow. */
+function paintScene(theme: Theme, { munchlax, sky, width, elapsedMs }: Scene): string[] {
+  const munchlaxWidth = munchlax[0]?.length ?? 0;
   const skyWidth = sky[0]?.length ?? 0;
-  const last = snorlax.length + snorlaxWidth - 2;
-  const snorlaxStart = Math.floor((width - snorlaxWidth) / 2);
+  const last = munchlax.length + munchlaxWidth - 2;
+  const munchlaxStart = Math.floor((width - munchlaxWidth) / 2);
   const skyStart = Math.floor((width - skyWidth) / 2);
   // The sweep starts at the left edge of the sky and ends past the right one.
   const glowAt = (elapsedMs / SWEEP_MS) * 2.15 - 0.35;
 
-  return snorlax.map((line, row) => {
+  return munchlax.map((line, row) => {
     return Array.from({ length: width }, (_, column) => {
-      const drawn = line[column - snorlaxStart] ?? " ";
+      const drawn = line[column - munchlaxStart] ?? " ";
       const character = BLANK.test(drawn) ? (sky[row]?.[column - skyStart] ?? " ") : drawn;
-      const position = (row + column - snorlaxStart) / last;
-      const base = mixColors(DARK, LIGHT, Math.min(1, Math.max(0, position)));
+      const position = (row + column - munchlaxStart) / last;
+      const base = mixColors(LIGHT, DARK, Math.min(1, Math.max(0, position)));
       const glow = Math.exp(-(((position - glowAt) / GLOW_WIDTH) ** 2));
       const progress =
         elapsedMs >= SWEEP_MS ? 1 : (glowAt - position) / MORPH_WIDTH - scatter(row, column) / 2;
@@ -94,13 +94,13 @@ function paintScene(theme: Theme, { snorlax, sky, width, elapsedMs }: Scene): st
 export default function header(pi: ExtensionAPI) {
   pi.on("session_start", (_event, { cwd, sessionManager, ui }) => {
     ui.setHeader((tui, theme) => {
-      const snorlax = readArt("snorlax.txt");
+      const munchlax = readArt("munchlax.txt");
       const sky = readArt("sky.txt");
       const started = sessionManager.getEntries().some(({ type }) => {
         return type === "message";
       });
       // The header must be complete from the start when it cannot change later.
-      const animated = !started && tui.terminal.rows >= snorlax.length + MIN_ROWS_LEFT;
+      const animated = !started && tui.terminal.rows >= munchlax.length + MIN_ROWS_LEFT;
       let elapsedMs = animated ? 0 : SWEEP_MS;
       const timer = setInterval(() => {
         // Changing a line that has scrolled off the screen makes Pi wipe the scrollback.
@@ -124,9 +124,9 @@ export default function header(pi: ExtensionAPI) {
           const directory = theme.style(shortPath(cwd), { fg: LIGHT });
           return [
             "",
-            ...paintScene(theme, { snorlax, sky, width, elapsedMs }),
-            elapsedMs >= SWEEP_MS ? center(directory, width) : "",
+            ...paintScene(theme, { munchlax, sky, width, elapsedMs }),
             "",
+            elapsedMs >= SWEEP_MS ? center(directory, width) : "",
           ];
         },
       };
